@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Orders</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        .navbar{
+            background:#2c3e50;
+            color:white;
+            padding:15px 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            padding:20px;
+        }
+
+        .order-card{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .amount{
+            font-size:18px;
+            font-weight:bold;
+            color:#27ae60;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h3>📦 My Orders</h3>
+
+    <a href="products.html" style="color:white;text-decoration:none;">
+        ⬅ Back
+    </a>
+</div>
+
+<div class="container">
+
+    <h2>Order History</h2>
+
+    <div id="orders"></div>
+
+</div>
+
+<script>
+
+function loadOrders(){
+
+    fetch("http://localhost:8081/orders")
+    .then(res => res.json())
+    .then(data => {
+
+        let html = "";
+
+        if(!data || data.length === 0){
+            document.getElementById("orders").innerHTML =
+                "<p>No orders found</p>";
+            return;
+        }
+
+        data.forEach(order => {
+
+            html += `
+                <div class="order-card">
+                    <p class="amount">₹${order.totalAmount}</p>
+                    <p>Date: ${order.orderDate}</p>
+                </div>
+            `;
+        });
+
+        document.getElementById("orders").innerHTML = html;
+    });
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

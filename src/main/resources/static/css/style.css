@@ -1,0 +1,156 @@
+/* =========================
+   GLOBAL STYLE
+========================= */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+    color: #222;
+}
+
+/* =========================
+   NAVBAR (MNC STYLE)
+========================= */
+.navbar {
+    background: linear-gradient(90deg, #1f1f2e, #2c3e50);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.logout-btn {
+    background: #e74c3c;
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+h1 {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 28px;
+}
+
+/* =========================
+   PRODUCT GRID (MODERN UI)
+========================= */
+#productList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px 40px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #27ae60;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.stock {
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================
+   BUTTON (PROFESSIONAL)
+========================= */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #3498db, #2980b9);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+/* =========================
+   CART UI
+========================= */
+.cart-item {
+    background: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.summary {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   CHECKOUT BUTTON
+========================= */
+.checkout-btn {
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    #productList {
+        padding: 10px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
